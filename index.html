@@ -12,11 +12,12 @@
 <meta property="og:title" content="What are your missed calls costing you?">
 <meta property="og:description" content="Live answering vs AI receptionist vs voicemail, with a missed-call calculator.">
 <meta property="og:url" content="https://answeringservicesforbusiness.com/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/hero/hero.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","url":"https://answeringservicesforbusiness.com/","name":"Answering Services for Business","publisher":{"@id":"https://answeringservicesforbusiness.com/#org"}},
@@ -39,12 +40,29 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">Answering Services for Business</a><nav class="links" id="links" aria-label="Main"><a href="/ai-receptionist-for-contractors/">Contractors</a><a href="/after-hours-answering-service/">After hours</a><a href="/answering-service-cost/">Cost</a><a href="/missed-web-leads/">Web leads</a><a href="/blog/">Guides</a></nav><a class="tel" href="tel:+18004818638" aria-label="Call 1-800-481-8638">1-800-481-8638</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="links">Menu</button></div></header>
 <main id="main">
-<div class="hero"><div class="wrap hero-grid">
+<div class="catch" id="catch" data-state="ring">
+  <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="/hero/still-tall.webp" width="780" height="1400"><img src="/hero/still-wide.webp" width="1366" height="720" alt="A ringing phone reading New customer buzzes toward the edge of a workbench." fetchpriority="high"></picture>
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap catch-in">
+    <div class="top">
+      <h1>Catch that call.</h1>
+      <p class="lead">Answering services for business, compared: live, AI or voicemail.</p>
+    </div>
+    <div class="act">
+      <div class="say"><span class="rings" id="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p id="say" aria-live="polite" data-ring="It's ringing. Tap the phone before voicemail gets it." data-live="Caught it. For the ones you can't, hear an AI voice do it." data-vm="Voicemail. That caller may just dial the next business.">A new customer is calling. Who picks up?</p><button class="again" id="again" type="button">Ring it again</button></div>
+      <div class="cta"><a class="btn b-audit" href="#audit">Get a free missed-call audit</a><a class="btn line b-tel" href="tel:+18004818638">Call 1-800-481-8638</a><a class="btn line b-lily" href="https://aispeedtoleads.com/demo/" rel="noopener">Hear Lily, our AI voice</a></div>
+    </div>
+  </div>
+  <button class="grab" id="grab" type="button" aria-label="Answer the call"></button>
+  <div class="tiny"><button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button><span>Illustration</span></div>
+</div>
+
+<section id="cost" class="white"><div class="wrap cost-grid">
   <div>
-    <h1>Answering services for business: stop losing jobs to voicemail</h1>
-    <p class="lead">Compare live, AI and voicemail, then hear an AI voice call your own phone.</p>
-    <div class="cta"><a class="btn" href="tel:+18004818638">Call 1-800-481-8638</a><a class="btn line" href="https://aispeedtoleads.com/demo/" rel="noopener">Hear Lily, our AI voice</a><a class="btn line" href="#audit">Get a free missed-call audit</a></div>
-    <p class="note">We sell AI Speed to Leads, so we have a stake here. The comparison names other options and their published prices.</p>
+    <h2>Put a number on the ones you drop</h2>
+    <p>Change the four boxes to match your week. The sample numbers are only there to show how it works.</p>
+    <p><a class="btn dark" href="#audit" id="calc-go">Check my real numbers, free</a></p>
+    <p class="small">We sell AI Speed to Leads, so we have a stake here. The comparison names other options and their published prices.</p>
   </div>
   <div class="calc" id="calc">
     <h2>What missed calls cost you each month</h2>
@@ -53,8 +71,7 @@
     <div class="row"><label for="c-close">% of answered calls you'd win</label><input id="c-close" type="number" min="0" max="100" value="25" inputmode="numeric"></div>
     <div class="row"><label for="c-value">Average job value ($)</label><input id="c-value" type="number" min="0" max="1000000" value="1500" inputmode="numeric"></div>
     <div class="result" aria-live="polite"><span>Estimated revenue missed per month</span><b id="c-out">$0</b><span class="small" id="c-note"></span></div>
-  </div>
-</div></div>
+</div></section>
 
 <section id="start" class="white"><div class="wrap">
   <h2>What are you trying to fix?</h2>
@@ -66,16 +83,35 @@
   </ul>
 </div></section>
 
+<section id="week"><div class="wrap">
+  <h2>How much of your week does nobody pick up?</h2>
+  <p>Set the hours a person really answers. Every dark hour is one where a new customer gets voicemail.</p>
+  <div class="wk">
+    <form class="wk-set" id="wk-set">
+      <div class="wk-row"><div><label class="f" for="wk-a">First call answered</label><select id="wk-a"></select></div><div><label class="f" for="wk-b">Last call answered</label><select id="wk-b"></select></div></div>
+      <fieldset><legend>Days someone answers</legend><div class="wk-days" id="wk-days"></div></fieldset>
+      <label class="wk-gap"><input type="checkbox" id="wk-gap"> We miss calls while we're on a job, 10 to 2</label>
+    </form>
+    <div class="wk-out">
+      <div class="wk-map" id="wk-map" aria-hidden="true"></div>
+      <p class="wk-num" aria-live="polite"><b id="wk-n">123</b> <span id="wk-t">of 168 hours a week go to voicemail</span></p>
+      <p class="wk-tip" id="wk-tip"></p>
+      <p class="wk-cta"><a class="btn dark" href="#audit" id="wk-go">Test my dark hours, free</a><a class="btn ghost" href="/after-hours-answering-service/" id="wk-link">Ways to cover nights</a></p>
+    </div>
+  </div>
+  <noscript><p>Open 8 to 5 on weekdays? That is 45 of the 168 hours in a week. The other 123 go to voicemail. <a href="/after-hours-answering-service/">See five ways to cover them</a>.</p></noscript>
+</div></section>
+
 <section id="compare"><div class="wrap">
   <h2>Live service vs AI receptionist vs voicemail</h2>
-  <div class="tablewrap" tabindex="0" role="region" aria-label="Comparison table"><table>
+  <div class="tablewrap stack" tabindex="0" role="region" aria-label="Comparison table"><table>
     <thead><tr><th scope="col"></th><th scope="col">Live answering service</th><th scope="col">AI receptionist</th><th scope="col">Voicemail</th></tr></thead>
     <tbody>
-      <tr><th scope="row">How it bills</th><td>Per minute or per call, often with a monthly base</td><td>Flat monthly plan or per minute</td><td>Free with your phone plan</td></tr>
-      <tr><th scope="row">Published price ranges</th><td>Vendor guides cite roughly $0.75 to $5.00 a minute, or about $8 to $15 per handled call</td><td>Published plans run from about $49 to $500 a month. <a href="/answering-service-cost/">Compare them on your volume</a></td><td>$0</td></tr>
-      <tr><th scope="row">Strong at</th><td>Upset callers, complex intake, judgment calls</td><td>After-hours, overflow, simple booking</td><td>A free backstop for people who already know you</td></tr>
-      <tr><th scope="row">Weak at</th><td>Cost climbs with volume; scripts can feel generic</td><td>Unusual requests; needs a good script and handoff</td><td>Only 15% of missed callers left one in <a href="https://www.quo.com/blog/why-callers-dont-leave-voicemail/" rel="nofollow noopener">Quo's 2026 study</a> of its own customers' calls</td></tr>
-      <tr><th scope="row">Best fit</th><td>Medical, legal, high-touch services</td><td>Trades and home services with lots of short calls</td><td>Existing customers only</td></tr>
+      <tr><th scope="row">How it bills</th><td data-l="Live service">Per minute or per call, often with a monthly base</td><td data-l="AI receptionist">Flat monthly plan or per minute</td><td data-l="Voicemail">Free with your phone plan</td></tr>
+      <tr><th scope="row">Published price ranges</th><td data-l="Live service">Vendor guides cite roughly $0.75 to $5.00 a minute, or about $8 to $15 per handled call</td><td data-l="AI receptionist">Published plans run from about $49 to $500 a month. <a href="/answering-service-cost/">Compare them on your volume</a></td><td data-l="Voicemail">$0</td></tr>
+      <tr><th scope="row">Strong at</th><td data-l="Live service">Upset callers, complex intake, judgment calls</td><td data-l="AI receptionist">After-hours, overflow, simple booking</td><td data-l="Voicemail">A free backstop for people who already know you</td></tr>
+      <tr><th scope="row">Weak at</th><td data-l="Live service">Cost climbs with volume; scripts can feel generic</td><td data-l="AI receptionist">Unusual requests; needs a good script and handoff</td><td data-l="Voicemail">Only 15% of missed callers left one in <a href="https://www.quo.com/blog/why-callers-dont-leave-voicemail/" rel="nofollow noopener">Quo's 2026 study</a> of its own customers' calls</td></tr>
+      <tr><th scope="row">Best fit</th><td data-l="Live service">Medical, legal, high-touch services</td><td data-l="AI receptionist">Trades and home services with lots of short calls</td><td data-l="Voicemail">Existing customers only</td></tr>
     </tbody>
   </table></div>
   <p class="small">Price ranges are vendor-published 2026 figures and vary a lot by plan. Our <a href="/answering-service-cost/">answering service cost calculator</a> shows the bill at your own volume.</p>
@@ -111,18 +147,23 @@
 <section id="audit"><div class="wrap">
   <div class="offer">
     <h2>Free missed-call audit</h2>
-    <p>We call your business line at a few different times (including after hours), submit a test request through your website form, and send you a one-page report: how many rang through, how long a reply took, and what that's likely costing. No charge. If it makes sense, we'll show you how our <a href="https://aispeedtoleads.com/" rel="noopener">AI Speed to Leads</a> service would fit, from $149 a month, but you're under no obligation.</p>
+    <div class="aud">
+      <ol class="next"><li><b>We ring your line</b>at a few different times, including after hours.</li><li><b>We try your website form</b>with one test request.</li><li><b>You get one page by email</b>with how many calls rang through, how long a reply took, and what that's likely costing.</li></ol>
+      <figure class="rep"><div aria-hidden="true"><b>Missed-call audit</b><span><i>Rang through</i><u></u></span><span><i>Went to voicemail</i><u></u></span><span><i>After hours</i><u></u></span><span><i>Web form reply took</i><u></u></span><span><i>Likely cost</i><u></u></span></div><figcaption>What the page covers. Yours is filled in by our test calls.</figcaption></figure>
+    </div>
+    <p>No charge. If it makes sense, we'll show you how our <a href="https://aispeedtoleads.com/" rel="noopener">AI Speed to Leads</a> service would fit, from $149 a month, but you're under no obligation.</p>
     <form id="quote" novalidate data-phone="1-800-481-8638" toolname="request_missed_call_audit" tooldescription="Ask Eye To Ad Media for a free missed-call audit. They place test calls to the business line and email a one-page report.">
       <div class="two">
         <div><label class="f" for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="80"></div>
         <div><label class="f" for="biz">Business name</label><input id="biz" name="business" autocomplete="organization" required maxlength="120"></div>
         <div><label class="f" for="email">Email for the report</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
-        <div><label class="f" for="phone">Your mobile <span class="small">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" pattern="[0-9()+.\- ]{10,20}" maxlength="20"></div>
-        <div><label class="f" for="bizphone">Business phone line to test</label><input id="bizphone" toolparamdescription="The public business number that should receive the test calls" name="business_phone" type="tel" required pattern="[0-9()+.\- ]{10,20}" maxlength="20"></div>
+        <div><label class="f" for="phone">Your mobile <span class="small">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" pattern="[0-9\(\)+.\- ]{10,20}" maxlength="20"></div>
+        <div><label class="f" for="bizphone">Business phone line to test</label><input id="bizphone" toolparamdescription="The public business number that should receive the test calls" name="business_phone" type="tel" required pattern="[0-9\(\)+.\- ]{10,20}" maxlength="20"></div>
         <div><label class="f" for="site">Website</label><input id="site" name="website" type="url" placeholder="https://" maxlength="200"></div>
       </div>
       <label class="f" for="trade">Industry</label>
       <select id="trade" name="industry"><option>Roofing, HVAC or plumbing</option><option>Remodeling, painting or other trades</option><option>Med spa, dental or clinic</option><option>Legal or professional services</option><option>Other</option></select>
+      <label class="f" for="message">Anything we should know? <span class="small">(optional)</span></label><textarea id="message" name="message" rows="3" maxlength="600"></textarea>
       <div class="hp" aria-hidden="true"><label for="hp">Leave empty</label><input id="hp" name="_honey" tabindex="-1" autocomplete="off"></div>
       <div class="consent"><input type="checkbox" id="agree" name="consent" value="yes" required>
         <label for="agree" id="consent-text">I agree that Eye To Ad Media may place test calls to the business line above, email me the report, and contact me by email, phone or text (including automated texts, if I gave a mobile number) about call handling and lead response services. Consent is not required to buy anything. Message and data rates may apply; reply STOP to opt out. See the <a href="/privacy/">privacy policy</a>.</label></div>
@@ -149,8 +190,11 @@
 </div><div class="site-util" style="padding:14px 16px;text-align:center;font-size:14px;line-height:1.6"><a style="color:inherit;text-decoration:underline;display:inline-block;padding:8px 6px" href="/accessibility/">Accessibility</a></div>
 </footer>
 <script src="/nav.js" defer></script>
+<script src="/hero/hero.js" defer></script>
+<script src="/week.js" defer></script>
 <script src="/calc.js" defer></script>
 <script src="/lead-source.js" defer></script>
 <script src="/lead.js" defer></script>
+<div class="zw-foot"><a href="https://eyetoad.com/" rel="noopener"><span class="zw-beat" aria-hidden="true">&#10084;</span><span>Need a website?</span></a></div>
 </body>
 </html>
